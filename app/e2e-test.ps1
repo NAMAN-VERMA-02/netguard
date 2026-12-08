@@ -1,4 +1,5 @@
-# netguard end-to-end test. Run from an ADMIN PowerShell in D:\netguard\app after `cargo build --release`:
+# netguard end-to-end test. Run from an ADMIN PowerShell, either in app\ after `cargo build --release`,
+# or in a folder holding this script next to a downloaded netguard.exe:
 #   powershell -ExecutionPolicy Bypass -File .\e2e-test.ps1
 # It installs netguard, makes your CURRENT Wi-Fi count as metered, adds Windows' curl.exe to the block list,
 # checks the block, the crash release and the budget, then restores your settings and leaves netguard installed.
@@ -15,8 +16,9 @@ function Restart-Guard { schtasks /End /TN netguard | Out-Null; Start-Sleep 1; s
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) { Write-Host "Run this from an admin PowerShell."; exit 1 }
-$exe = Join-Path $PSScriptRoot "target\release\netguard.exe"
-if (-not (Test-Path $exe)) { Write-Host "Build first: cargo build --release"; exit 1 }
+$exe = @("target\release\netguard.exe", "netguard.exe") | ForEach-Object { Join-Path $PSScriptRoot $_ } | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $exe) { Write-Host "Put netguard.exe next to this script, or build first: cargo build --release"; exit 1 }
+Note "Windows $([Environment]::OSVersion.Version), netguard.exe $((Get-FileHash $exe).Hash.Substring(0,12))"
 
 # 1. Blocker selftest (blocks curl, releases it)
 $st = & $exe selftest | Out-String
