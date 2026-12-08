@@ -1,0 +1,20 @@
+[package]
+name = "netguard"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.45"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sootmark-common = "0.3.7"
+sootmark-ese = "0.1.1"
+sootmark-srum = "0.1.0"
+tauri-winrt-notification = "0.8"
+toml = "1.2.3"
+tray-icon = "0.28"
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_NetworkManagement_WindowsFilteringPlatform", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_System_Console", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_Security", "Win32_System_Rpc", "Networking_Connectivity", "Foundation", "Foundation_Collections"] }
+winreg = "0.56.0"
+
+[build-dependencies]
+embed-manifest = "1.5.1"
