@@ -22,9 +22,9 @@
   | home-5G | 55,688.9 MB | 55,919.4 MB | -0.4% |
   | home-4G | 27,952.2 MB | 28,031.7 MB | -0.3% |
   | friend-hotspot | 7,210.5 MB | 7,316.7 MB | -1.5% |
-  | college | 11,653.4 MB | 14,009.9 MB | **-16.8% (unexplained)** |
+  | college | 11,653.4 MB | 14,009.9 MB | **-16.8% (see below)** |
 
-  **college gap explained (2026-12-07).** Same fixed window (2026-10-31T14:00Z to 2026-11-30T14:00Z), tools
+  **College gap explained (2026-12-07).** Same fixed window (2026-10-31T14:00Z to 2026-11-30T14:00Z), tools
   `probe2 --bin daily` and `--bin hourly`:
   - SRUM did NOT lose the traffic. The id-1 total row equals Windows' counter exactly on college (14,009.9 MB),
     home-4G (28,031.7) and friend-hotspot (7,316.7). home-5G is 302 MB higher on Windows' side,
@@ -48,6 +48,6 @@
 
 ## Still open before Phase 1
 1. Run `check-network.ps1` on the phone hotspot and on college Wi-Fi before logging in.
-2. college gap: 55% explained (shared hotspot traffic). The remaining 7.6% unattributed on college is open;
+2. College gap: 55% explained (shared hotspot traffic). The remaining 7.6% unattributed on college is open;
    check whether it also appears on other college/office networks before treating it as normal.
 3. Check what the college's login page runs on (Sophos, Fortinet, other) for the re-login feature.
