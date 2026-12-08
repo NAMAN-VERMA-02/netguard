@@ -1,0 +1,4 @@
+# SRUDB.dat copies are a full record of what this PC did for ~60 days. Never commit them.
+results/
+*.dat
+target/
