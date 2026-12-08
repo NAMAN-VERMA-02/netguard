@@ -47,7 +47,8 @@ impl Config {
     /// A file that doesn't parse is reported and the defaults are used, so a typo never stops the guard.
     pub fn load_or_create(path: &Path) -> (Config, Option<String>) {
         match std::fs::read_to_string(path) {
-            Ok(text) => match toml::from_str(&text) {
+            // Notepad and PowerShell 5 can save a UTF-8 BOM, which the TOML parser rejects.
+            Ok(text) => match toml::from_str(text.trim_start_matches('\u{feff}')) {
                 Ok(c) => (c, None),
                 Err(e) => (Config::default(), Some(format!("config.toml has an error, using defaults: {e}"))),
             },
@@ -101,5 +102,19 @@ mod tests {
         let partial: Config = toml::from_str("daily_budget_mb = 800").unwrap();
         assert_eq!(partial.daily_budget_mb, 800);
         assert_eq!(partial.block_on_metered, Config::default().block_on_metered);
+    }
+
+    #[test]
+    fn file_with_bom_loads_and_bad_file_falls_back() {
+        let dir = std::env::temp_dir().join(format!("netguard-cfg-test-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("config.toml");
+        std::fs::write(&path, "\u{feff}daily_budget_mb = 900\n").unwrap();
+        assert_eq!(Config::load_or_create(&path), (Config { daily_budget_mb: 900, ..Config::default() }, None));
+        std::fs::write(&path, "daily_budget_mb = [oops").unwrap();
+        let (c, err) = Config::load_or_create(&path);
+        assert_eq!(c, Config::default());
+        assert!(err.is_some());
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }
