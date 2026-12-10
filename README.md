@@ -66,6 +66,9 @@ It writes `e2e-results.txt`. It contains your Wi-Fi name; remove that before pos
 
 ## How it works
 
+![netguard pipeline drawn as a sea voyage: Every 2 s → Metered? → Block list → WFP filters → Budget → Usage page](docs/pipeline.svg)
+
+
 - Every 2 s: ask Windows which network carries internet traffic and whether it's metered
   (`ConnectionProfile.GetConnectionCost`), list running programs from the block list, check the foreground
   window, and make the set of blocked programs match.
